@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="description" content="AI Marketing ROI Agent by OrionPulse — measure marketing profitability, CAC, ROAS, ROI and revenue impact with AI.">
+  <title>AI Marketing ROI Agent — OrionPulse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:#0b0a08;
+      --ink-2:#12100d;
+      --ivory:#f5f0e7;
+      --ivory-soft:#cfc7b8;
+      --muted:#918a7e;
+      --brass:#c6a15b;
+      --brass-light:#e2c985;
+      --line:rgba(245,240,231,.11);
+      --line-brass:rgba(198,161,91,.30);
+      --green:#a8c58c;
+      --red:#d48d78;
+      --max:1180px;
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 78% 5%,rgba(198,161,91,.11),transparent 27%),
+        radial-gradient(circle at 5% 40%,rgba(255,255,255,.035),transparent 25%),
+        var(--ink);
+      color:var(--ivory);
+      font-family:Inter,sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:999;
+      opacity:.025;
+      background-image:
+        linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+      background-size:80px 80px;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font:inherit;
+    }
+
+    .container {
+      width:min(var(--max),calc(100% - 40px));
+      margin:auto;
+    }
+
+    .serif {
+      font-family:Fraunces,serif;
+    }
+
+    .italic {
+      font-family:Fraunces,serif;
+      font-style:italic;
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:var(--brass-light);
+      font-size:.7rem;
+      font-weight:700;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .eyebrow::before {
+      content:"";
+      width:24px;
+      height:1px;
+      background:var(--brass);
+    }
+
+    /* NAV */
+
+    nav {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,.07);
+      background:rgba(11,10,8,.78);
+      backdrop-filter:blur(20px);
+    }
+
+    .nav-inner {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:11px;
+      font-weight:700;
+      letter-spacing:-.04em;
+    }
+
+    .logo-mark {
+      width:31px;
+      height:31px;
+      border:1px solid var(--brass);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+    }
+
+    .logo-mark::before {
+      content:"";
+      width:9px;
+      height:9px;
+      background:var(--brass);
+      border-radius:50%;
+      box-shadow:0 0 20px rgba(198,161,91,.7);
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:27px;
+    }
+
+    .nav-links a {
+      color:var(--ivory-soft);
+      font-size:.84rem;
+      transition:.25s;
+    }
+
+    .nav-links a:hover {
+      color:var(--ivory);
+    }
+
+    .nav-cta {
+      padding:10px 16px;
+      border:1px solid var(--line-brass);
+      border-radius:999px;
+      background:rgba(198,161,91,.07);
+      color:var(--ivory)!important;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding:175px 0 105px;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    h1 {
+      font-family:Fraunces,serif;
+      font-size:clamp(3.5rem,7vw,6.5rem);
+      line-height:.94;
+      font-weight:500;
+      letter-spacing:-.055em;
+      margin:24px 0;
+    }
+
+    h1 em {
+      color:var(--brass-light);
+    }
+
+    .hero-copy {
+      max-width:620px;
+      color:var(--ivory-soft);
+      font-size:1.06rem;
+      line-height:1.8;
+    }
+
+    .hero-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:32px;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:14px 21px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .btn-primary {
+      background:var(--brass-light);
+      border-color:var(--brass-light);
+      color:#17130d;
+      font-weight:700;
+    }
+
+    .btn-primary:hover {
+      transform:translateY(-2px);
+      box-shadow:0 15px 35px rgba(198,161,91,.2);
+    }
+
+    .btn-secondary {
+      background:rgba(255,255,255,.035);
+      color:var(--ivory);
+    }
+
+    .btn-secondary:hover {
+      background:rgba(255,255,255,.08);
+    }
+
+    /* ROI VISUAL */
+
+    .roi-panel {
+      position:relative;
+      min-height:510px;
+      padding:27px;
+      border:1px solid var(--line);
+      border-radius:34px;
+      background:
+        linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+      backdrop-filter:blur(20px);
+      box-shadow:0 30px 100px rgba(0,0,0,.3);
+      overflow:hidden;
+    }
+
+    .roi-panel::before {
+      content:"";
+      position:absolute;
+      width:300px;
+      height:300px;
+      right:-120px;
+      top:-120px;
+      border-radius:50%;
+      background:rgba(198,161,91,.13);
+      filter:blur(75px);
+    }
+
+    .panel-head {
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .panel-title {
+      color:var(--muted);
+      font-size:.7rem;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+    }
+
+    .live {
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--green);
+      font-size:.65rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .live-dot {
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 12px rgba(168,197,140,.7);
+    }
+
+    .roi-main {
+      text-align:center;
+      padding:36px 0 30px;
+    }
+
+    .roi-ring {
+      width:175px;
+      height:175px;
+      margin:auto;
+      border-radius:50%;
+      border:1px solid var(--brass);
+      display:grid;
+      place-items:center;
+      position:relative;
+      box-shadow:
+        0 0 0 11px rgba(198,161,91,.035),
+        0 0 70px rgba(198,161,91,.12);
+    }
+
+    .roi-ring::before {
+      content:"";
+      position:absolute;
+      inset:13px;
+      border:1px dashed rgba(198,161,91,.25);
+      border-radius:50%;
+    }
+
+    .roi-number {
+      position:relative;
+      font-family:Fraunces,serif;
+      font-size:3.3rem;
+      font-weight:500;
+    }
+
+    .roi-label {
+      position:absolute;
+      bottom:28px;
+      left:0;
+      right:0;
+      color:var(--muted);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.11em;
+    }
+
+    .panel-stats {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+    }
+
+    .stat {
+      padding:15px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:rgba(0,0,0,.14);
+    }
+
+    .stat span {
+      display:block;
+      color:var(--muted);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .stat strong {
+      display:block;
+      font-family:Fraunces,serif;
+      font-size:1.2rem;
+      margin-top:5px;
+    }
+
+    .positive {
+      color:var(--green);
+      font-size:.63rem;
+    }
+
+    .roi-insight {
+      margin-top:12px;
+      padding:15px;
+      border:1px solid var(--line-brass);
+      border-radius:15px;
+      background:rgba(198,161,91,.06);
+    }
+
+    .roi-insight small {
+      color:var(--brass-light);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .roi-insight p {
+      color:var(--ivory-soft);
+      font-size:.76rem;
+      margin-top:5px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding:110px 0;
+    }
+
+    .section-heading {
+      max-width:720px;
+      margin-bottom:55px;
+    }
+
+    .section-heading h2 {
+      font-family:Fraunces,serif;
+      font-weight:500;
+      font-size:clamp(2.5rem,5vw,4.3rem);
+      letter-spacing:-.045em;
+      line-height:1;
+      margin:17px 0;
+    }
+
+    .section-heading p {
+      max-width:640px;
+      color:var(--muted);
+    }
+
+    /* FEATURES */
+
+    .feature-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+    }
+
+    .feature-card {
+      min-height:255px;
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.025);
+      transition:.3s;
+    }
+
+    .feature-card:hover {
+      transform:translateY(-5px);
+      border-color:var(--line-brass);
+      background:rgba(198,161,91,.045);
+    }
+
+    .feature-num {
+      color:var(--brass);
+      font-family:Fraunces,serif;
+    }
+
+    .feature-card h3 {
+      margin:45px 0 10px;
+      font-size:1.05rem;
+    }
+
+    .feature-card p {
+      color:var(--muted);
+      font-size:.85rem;
+      line-height:1.7;
+    }
+
+    /* WORKFLOW */
+
+    .workflow {
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .workflow-grid {
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:80px;
+    }
+
+    .workflow-list {
+      display:flex;
+      flex-direction:column;
+    }
+
+    .workflow-item {
+      display:grid;
+      grid-template-columns:48px 1fr;
+      gap:18px;
+      padding:23px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .workflow-num {
+      width:38px;
+      height:38px;
+      border:1px solid var(--line-brass);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:var(--brass-light);
+      font-family:Fraunces,serif;
+    }
+
+    .workflow-item h3 {
+      margin-bottom:5px;
+      font-size:1rem;
+    }
+
+    .workflow-item p {
+      color:var(--muted);
+      font-size:.83rem;
+    }
+
+    /* FINANCIAL DASHBOARD */
+
+    .dashboard {
+      border:1px solid var(--line);
+      border-radius:30px;
+      background:rgba(255,255,255,.025);
+      overflow:hidden;
+    }
+
+    .dashboard-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 22px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .dashboard-title {
+      font-size:.88rem;
+      font-weight:600;
+    }
+
+    .period {
+      padding:7px 11px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:.65rem;
+    }
+
+    .dashboard-body {
+      padding:24px;
+    }
+
+    .metrics {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+
+    .metric {
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(0,0,0,.13);
+    }
+
+    .metric span {
+      color:var(--muted);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .metric strong {
+      display:block;
+      margin:7px 0 2px;
+      font-family:Fraunces,serif;
+      font-size:1.45rem;
+    }
+
+    .metric small {
+      color:var(--green);
+      font-size:.63rem;
+    }
+
+    .channel-table {
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+    }
+
+    .channel-row {
+      display:grid;
+      grid-template-columns:1.4fr .8fr .8fr .8fr .8fr;
+      gap:15px;
+      align-items:center;
+      padding:16px 18px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .channel-row:last-child {
+      border-bottom:none;
+    }
+
+    .channel-row.header {
+      color:var(--muted);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .channel-name {
+      font-size:.77rem;
+    }
+
+    .channel-data {
+      color:var(--ivory-soft);
+      font-size:.7rem;
+    }
+
+    .channel-good {
+      color:var(--green);
+      font-size:.7rem;
+    }
+
+    .channel-warn {
+      color:var(--brass-light);
+      font-size:.7rem;
+    }
+
+    /* CALCULATOR */
+
+    .calculator-grid {
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:50px;
+      align-items:stretch;
+    }
+
+    .calculator,
+    .calculator-result {
+      padding:29px;
+      border:1px solid var(--line);
+      border-radius:26px;
+      background:rgba(255,255,255,.025);
+    }
+
+    .field {
+      margin-bottom:16px;
+    }
+
+    .field label {
+      display:block;
+      margin-bottom:7px;
+      color:var(--ivory-soft);
+      font-size:.7rem;
+    }
+
+    .field input,
+    .field select {
+      width:100%;
+      padding:12px;
+      outline:none;
+      color:var(--ivory);
+      background:rgba(0,0,0,.2);
+      border:1px solid var(--line);
+      border-radius:13px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color:var(--brass);
+    }
+
+    .calculator-result {
+      border-color:var(--line-brass);
+      background:
+        radial-gradient(circle at 80% 10%,rgba(198,161,91,.1),transparent 35%),
+        rgba(255,255,255,.025);
+    }
+
+    .result-placeholder {
+      min-height:400px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .result-orb {
+      width:72px;
+      height:72px;
+      margin:0 auto 18px;
+      border:1px solid var(--brass);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:var(--brass-light);
+      font-family:Fraunces,serif;
+      box-shadow:0 0 50px rgba(198,161,91,.15);
+    }
+
+    .roi-result {
+      display:none;
+    }
+
+    .roi-result h3 {
+      margin:15px 0 8px;
+      font-family:Fraunces,serif;
+      font-size:2.2rem;
+      font-weight:500;
+    }
+
+    .roi-result > p {
+      margin-bottom:22px;
+      color:var(--muted);
+      font-size:.82rem;
+    }
+
+    .result-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:9px;
+    }
+
+    .result-card {
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:rgba(0,0,0,.13);
+    }
+
+    .result-card span {
+      color:var(--muted);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .result-card strong {
+      display:block;
+      margin-top:5px;
+      font-family:Fraunces,serif;
+      font-size:1.45rem;
+    }
+
+    .result-card small {
+      color:var(--green);
+      font-size:.62rem;
+    }
+
+    .recommendation {
+      margin-top:10px;
+      padding:17px;
+      border:1px solid var(--line-brass);
+      border-radius:15px;
+      background:rgba(198,161,91,.055);
+    }
+
+    .recommendation span {
+      color:var(--brass-light);
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .recommendation p {
+      margin-top:5px;
+      color:var(--ivory-soft);
+      font-size:.76rem;
+    }
+
+    /* ATTRIBUTION */
+
+    .attribution-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:15px;
+    }
+
+    .attribution-card {
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.025);
+    }
+
+    .attribution-card h3 {
+      margin:18px 0 8px;
+      font-family:Fraunces,serif;
+      font-size:1.5rem;
+      font-weight:500;
+    }
+
+    .attribution-card p {
+      color:var(--muted);
+      font-size:.81rem;
+    }
+
+    .bar {
+      height:5px;
+      margin-top:22px;
+      overflow:hidden;
+      border-radius:99px;
+      background:rgba(255,255,255,.08);
+    }
+
+    .bar span {
+      display:block;
+      height:100%;
+      width:0;
+      border-radius:99px;
+      background:var(--brass);
+      transition:width 1.2s ease;
+    }
+
+    /* PRICING */
+
+    .pricing-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+    }
+
+    .price-card {
+      position:relative;
+      padding:30px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.025);
+    }
+
+    .price-card.featured {
+      border-color:var(--line-brass);
+      background:
+        linear-gradient(145deg,rgba(198,161,91,.1),rgba(255,255,255,.025));
+    }
+
+    .popular {
+      position:absolute;
+      top:20px;
+      right:20px;
+      color:var(--brass-light);
+      font-size:.58rem;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    .price-card h3 {
+      font-family:Fraunces,serif;
+      font-size:1.4rem;
+      font-weight:500;
+    }
+
+    .price {
+      margin:22px 0 4px;
+      font-family:Fraunces,serif;
+      font-size:2.3rem;
+    }
+
+    .price span {
+      color:var(--muted);
+      font-family:Inter,sans-serif;
+      font-size:.72rem;
+    }
+
+    .price-card > p {
+      color:var(--muted);
+      font-size:.8rem;
+    }
+
+    .price-list {
+      margin:23px 0;
+      padding:0;
+      list-style:none;
+    }
+
+    .price-list li {
+      padding:8px 0;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      color:var(--ivory-soft);
+      font-size:.76rem;
+    }
+
+    .price-list li::before {
+      content:"✓";
+      margin-right:8px;
+      color:var(--brass);
+    }
+
+    .price-card .btn {
+      width:100%;
+    }
+
+    /* CTA */
+
+    .final-cta {
+      padding-bottom:135px;
+    }
+
+    .cta-box {
+      padding:70px 25px;
+      border:1px solid var(--line-brass);
+      border-radius:34px;
+      text-align:center;
+      background:
+        radial-gradient(circle at 50% 0%,rgba(198,161,91,.13),transparent 45%),
+        rgba(255,255,255,.025);
+    }
+
+    .cta-box h2 {
+      max-width:780px;
+      margin:18px auto;
+      font-family:Fraunces,serif;
+      font-size:clamp(2.7rem,6vw,5rem);
+      line-height:1;
+      letter-spacing:-.05em;
+      font-weight:500;
+    }
+
+    .cta-box p {
+      max-width:600px;
+      margin:auto;
+      color:var(--muted);
+    }
+
+    .cta-box .btn {
+      margin-top:30px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding:40px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .footer-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .footer-copy,
+    .footer-links a {
+      color:var(--muted);
+      font-size:.7rem;
+    }
+
+    .footer-links {
+      display:flex;
+      gap:20px;
+    }
+
+    /* REVEAL */
+
+    .reveal {
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px) {
+      .hero-grid,
+      .workflow-grid,
+      .calculator-grid {
+        grid-template-columns:1fr;
+      }
+
+      .feature-grid,
+      .pricing-grid,
+      .attribution-grid {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero {
+        padding-top:145px;
+      }
+    }
+
+    @media(max-width:650px) {
+      .container {
+        width:calc(100% - 26px);
+      }
+
+      .nav-links {
+        display:none;
+      }
+
+      h1 {
+        font-size:3.55rem;
+      }
+
+      section {
+        padding:80px 0;
+      }
+
+      .feature-grid,
+      .pricing-grid,
+      .attribution-grid,
+      .metrics,
+      .result-grid {
+        grid-template-columns:1fr;
+      }
+
+      .panel-stats {
+        grid-template-columns:1fr;
+      }
+
+      .channel-row {
+        grid-template-columns:1.3fr .8fr .8fr;
+      }
+
+      .channel-row div:nth-child(4),
+      .channel-row div:nth-child(5) {
+        display:none;
+      }
+
+      .footer-inner {
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+
+      <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        OrionPulse
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#dashboard">Analytics</a>
+        <a href="#calculator">Calculate</a>
+        <a href="#pricing" class="nav-cta">Get Started</a>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <header class="hero">
+
+    <div class="container hero-grid">
+
+      <div class="reveal">
+
+        <div class="eyebrow">
+          Marketing Financial Intelligence
+        </div>
+
+        <h1>
+          Know what your<br>
+          marketing is <em>worth.</em>
+        </h1>
+
+        <p class="hero-copy">
+          The AI Marketing ROI Agent connects marketing spend to revenue,
+          customers and profitability—helping you understand which channels
+          create value and where your next rupee should go.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#calculator" class="btn btn-primary">
+            Calculate My ROI →
+          </a>
+
+          <a href="#workflow" class="btn btn-secondary">
+            See How It Works
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- ROI VISUAL -->
+      <div class="roi-panel reveal">
+
+        <div class="panel-head">
+
+          <div class="panel-title">
+            Marketing Intelligence
+          </div>
+
+          <div class="live">
+            <span class="live-dot"></span>
+            Tracking
+          </div>
+
+        </div>
+
+
+        <div class="roi-main">
+
+          <div class="roi-ring">
+
+            <div class="roi-number" id="heroROI">
+              318%
+            </div>
+
+            <div class="roi-label">
+              Marketing ROI
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="panel-stats">
+
+          <div class="stat">
+            <span>Spend</span>
+            <strong>₹4.8L</strong>
+            <div class="positive">↓ 8.2%</div>
+          </div>
+
+          <div class="stat">
+            <span>Revenue</span>
+            <strong>₹20.2L</strong>
+            <div class="positive">↑ 26.4%</div>
+          </div>
+
+          <div class="stat">
+            <span>CAC</span>
+            <strong>₹742</strong>
+            <div class="positive">↓ 17.8%</div>
+          </div>
+
+        </div>
+
+
+        <div class="roi-insight">
+
+          <small>AI Financial Insight</small>
+
+          <p>
+            Google Search is generating the highest revenue efficiency.
+            Increasing its allocation by 15% could improve projected
+            contribution by approximately ₹1.2L.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- FEATURES -->
+  <section id="features">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          ROI Intelligence Engine
+        </div>
+
+        <h2>
+          Marketing metrics<br>
+          <span class="italic">with meaning.</span>
+        </h2>
+
+        <p>
+          Go beyond vanity metrics. Understand the relationship between
+          acquisition costs, conversion rates, customers and revenue.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        <article class="feature-card reveal">
+          <div class="feature-num">01</div>
+          <h3>ROI Analysis</h3>
+          <p>
+            Calculate the actual return generated by marketing investments
+            and compare profitability across campaigns.
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-num">02</div>
+          <h3>ROAS Intelligence</h3>
+          <p>
+            Compare advertising revenue against ad spend and identify the
+            campaigns generating the strongest returns.
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-num">03</div>
+          <h3>CAC Analysis</h3>
+          <p>
+            Understand how much it costs to acquire each customer and whether
+            acquisition economics are sustainable.
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-num">04</div>
+          <h3>Channel Profitability</h3>
+          <p>
+            Compare Google, Meta, LinkedIn, email, organic and other channels
+            based on their economic contribution.
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-num">05</div>
+          <h3>Budget Allocation</h3>
+          <p>
+            Identify where additional marketing budget could potentially
+            generate the strongest incremental return.
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-num">06</div>
+          <h3>Revenue Forecasting</h3>
+          <p>
+            Use historical campaign economics to model possible outcomes
+            from different spending scenarios.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- WORKFLOW -->
+  <section id="workflow" class="workflow">
+
+    <div class="container workflow-grid">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          ROI Intelligence Loop
+        </div>
+
+        <h2>
+          From spend<br>
+          to revenue<br>
+          to <span class="italic">insight.</span>
+        </h2>
+
+        <p>
+          The agent turns disconnected marketing numbers into a unified
+          financial picture of your growth engine.
+        </p>
+
+      </div>
+
+
+      <div class="workflow-list">
+
+        <div class="workflow-item reveal">
+          <div class="workflow-num">01</div>
+          <div>
+            <h3>Collect Marketing Inputs</h3>
+            <p>
+              Capture spend, leads, conversions, customers and revenue data.
+            </p>
+          </div>
+        </div>
+
+        <div class="workflow-item reveal">
+          <div class="workflow-num">02</div>
+          <div>
+            <h3>Calculate Economics</h3>
+            <p>
+              Calculate CAC, CPL, ROAS, ROI, conversion rates and revenue
+              efficiency.
+            </p>
+          </div>
+        </div>
+
+        <div class="workflow-item reveal">
+          <div class="workflow-num">03</div>
+          <div>
+            <h3>Compare Channels</h3>
+            <p>
+              Identify which acquisition channels are creating the strongest
+              economic outcomes.
+            </p>
+          </div>
+        </div>
+
+        <div class="workflow-item reveal">
+          <div class="workflow-num">04</div>
+          <div>
+            <h3>Identify Waste</h3>
+            <p>
+              Detect inefficient spending, expensive acquisition and
+              underperforming campaigns.
+            </p>
+          </div>
+        </div>
+
+        <div class="workflow-item reveal">
+          <div class="workflow-num">05</div>
+          <div>
+            <h3>Recommend the Next Move</h3>
+            <p>
+              Produce prioritized recommendations for budget, campaigns and
+              growth investments.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Marketing Economics Dashboard
+        </div>
+
+        <h2>
+          See where the<br>
+          <span class="italic">money works.</span>
+        </h2>
+
+      </div>
+
+
+      <div class="dashboard reveal">
+
+        <div class="dashboard-header">
+
+          <div class="dashboard-title">
+            Marketing Performance
+          </div>
+
+          <div class="period">
+            Last 30 Days
+          </div>
+
+        </div>
+
+
+        <div class="dashboard-body">
+
+          <div class="metrics">
+
+            <div class="metric">
+              <span>Total Spend</span>
+              <strong>₹4.82L</strong>
+              <small>↓ 8.4%</small>
+            </div>
+
+            <div class="metric">
+              <span>Attributed Revenue</span>
+              <strong>₹20.2L</strong>
+              <small>↑ 26.4%</small>
+            </div>
+
+            <div class="metric">
+              <span>Customers</span>
+              <strong>648</strong>
+              <small>↑ 22.8%</small>
+            </div>
+
+            <div class="metric">
+              <span>Marketing ROI</span>
+              <strong>318%</strong>
+              <small>↑ 34.1%</small>
+            </div>
+
+          </div>
+
+
+          <div class="channel-table">
+
+            <div class="channel-row header">
+              <div>Channel</div>
+              <div>Spend</div>
+              <div>Revenue</div>
+              <div>ROAS</div>
+              <div>Signal</div>
+            </div>
+
+            <div class="channel-row">
+
+              <div class="channel-name">
+                Google Search
+              </div>
+
+              <div class="channel-data">
+                ₹1.40L
+              </div>
+
+              <div class="channel-data">
+                ₹7.8L
+              </div>
+
+              <div class="channel-good">
+                5.6×
+              </div>
+
+              <div class="channel-good">
+                Scale
+              </div>
+
+            </div>
+
+            <div class="channel-row">
+
+              <div class="channel-name">
+                Meta Ads
+              </div>
+
+              <div class="channel-data">
+                ₹1.80L
+              </div>
+
+              <div class="channel-data">
+                ₹6.9L
+              </div>
+
+              <div class="channel-good">
+                3.8×
+              </div>
+
+              <div class="channel-good">
+                Scale
+              </div>
+
+            </div>
+
+            <div class="channel-row">
+
+              <div class="channel-name">
+                Email
+              </div>
+
+              <div class="channel-data">
+                ₹22K
+              </div>
+
+              <div class="channel-data">
+                ₹1.8L
+              </div>
+
+              <div class="channel-good">
+                8.2×
+              </div>
+
+              <div class="channel-good">
+                Expand
+              </div>
+
+            </div>
+
+            <div class="channel-row">
+
+              <div class="channel-name">
+                LinkedIn
+              </div>
+
+              <div class="channel-data">
+                ₹85K
+              </div>
+
+              <div class="channel-data">
+                ₹1.2L
+              </div>
+
+              <div class="channel-warn">
+                1.4×
+              </div>
+
+              <div class="channel-warn">
+                Review
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ROI CALCULATOR -->
+  <section id="calculator">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          AI ROI Calculator
+        </div>
+
+        <h2>
+          Put your numbers<br>
+          <span class="italic">to work.</span>
+        </h2>
+
+        <p>
+          Enter a few basic marketing numbers and generate an instant
+          financial snapshot.
+        </p>
+
+      </div>
+
+
+      <div class="calculator-grid">
+
+        <div class="calculator reveal">
+
+          <div class="field">
+            <label>Marketing Spend</label>
+            <input
+              id="spend"
+              type="number"
+              placeholder="50000"
+            >
+          </div>
+
+          <div class="field">
+            <label>Generated Revenue</label>
+            <input
+              id="revenue"
+              type="number"
+              placeholder="200000"
+            >
+          </div>
+
+          <div class="field">
+            <label>Number of Leads</label>
+            <input
+              id="leads"
+              type="number"
+              placeholder="250"
+            >
+          </div>
+
+          <div class="field">
+            <label>Customers Acquired</label>
+            <input
+              id="customers"
+              type="number"
+              placeholder="40"
+            >
+          </div>
+
+          <div class="field">
+            <label>Average Customer Lifetime Value</label>
+            <input
+              id="ltv"
+              type="number"
+              placeholder="15000"
+            >
+          </div>
+
+          <button
+            class="btn btn-primary"
+            style="width:100%"
+            onclick="calculateROI()"
+          >
+            Calculate Marketing ROI →
+          </button>
+
+        </div>
+
+
+        <div class="calculator-result reveal">
+
+          <div id="resultPlaceholder" class="result-placeholder">
+
+            <div>
+
+              <div class="result-orb">
+                ROI
+              </div>
+
+              <h3
+                class="serif"
+                style="font-size:1.8rem;margin-bottom:7px;"
+              >
+                Your marketing has a story.
+              </h3>
+
+              <p>
+                Enter your numbers and let the agent translate spend,
+                revenue and acquisition into business economics.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div id="roiResult" class="roi-result">
+
+            <div class="eyebrow">
+              AI Financial Analysis
+            </div>
+
+            <h3 id="roiHeadline">
+              Your campaign is generating strong returns.
+            </h3>
+
+            <p id="roiDescription">
+              Based on your inputs, here is the current marketing economics.
+            </p>
+
+
+            <div class="result-grid">
+
+              <div class="result-card">
+
+                <span>Marketing ROI</span>
+
+                <strong id="calcROI">
+                  0%
+                </strong>
+
+                <small>
+                  Return on investment
+                </small>
+
+              </div>
+
+
+              <div class="result-card">
+
+                <span>ROAS</span>
+
+                <strong id="calcROAS">
+                  0×
+                </strong>
+
+                <small>
+                  Revenue / spend
+                </small>
+
+              </div>
+
+
+              <div class="result-card">
+
+                <span>Cost Per Lead</span>
+
+                <strong id="calcCPL">
+                  ₹0
+                </strong>
+
+                <small>
+                  Acquisition efficiency
+                </small>
+
+              </div>
+
+
+              <div class="result-card">
+
+                <span>Customer CAC</span>
+
+                <strong id="calcCAC">
+                  ₹0
+                </strong>
+
+                <small>
+                  Cost per customer
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="recommendation">
+
+              <span>
+                AI Recommendation
+              </span>
+
+              <p id="recommendationText">
+                Analyze the relationship between CAC, LTV and ROAS before
+                increasing marketing spend.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ATTRIBUTION -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Revenue Attribution
+        </div>
+
+        <h2>
+          Follow the money<br>
+          <span class="italic">back to the channel.</span>
+        </h2>
+
+        <p>
+          Understand the relative contribution of each marketing channel
+          instead of treating every conversion equally.
+        </p>
+
+      </div>
+
+
+      <div class="attribution-grid">
+
+        <div class="attribution-card reveal">
+
+          <div class="eyebrow">
+            Paid Search
+          </div>
+
+          <h3>
+            39% Revenue
+          </h3>
+
+          <p>
+            Highest-intent acquisition source with strong conversion
+            efficiency.
+          </p>
+
+          <div class="bar">
+            <span data-width="78%"></span>
+          </div>
+
+        </div>
+
+
+        <div class="attribution-card reveal">
+
+          <div class="eyebrow">
+            Paid Social
+          </div>
+
+          <h3>
+            34% Revenue
+          </h3>
+
+          <p>
+            Strong scale and audience reach with optimization opportunities
+            across creatives.
+          </p>
+
+          <div class="bar">
+            <span data-width="68%"></span>
+          </div>
+
+        </div>
+
+
+        <div class="attribution-card reveal">
+
+          <div class="eyebrow">
+            Owned Channels
+          </div>
+
+          <h3>
+            27% Revenue
+          </h3>
+
+          <p>
+            Email and organic channels produce efficient repeat and
+            low-cost conversions.
+          </p>
+
+          <div class="bar">
+            <span data-width="54%"></span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PRICING -->
+  <section id="pricing">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Access the Agent
+        </div>
+
+        <h2>
+          Make marketing<br>
+          <span class="italic">financially intelligent.</span>
+        </h2>
+
+      </div>
+
+
+      <div class="pricing-grid">
+
+        <div class="price-card reveal">
+
+          <h3>Starter</h3>
+
+          <div class="price">
+            ₹999 <span>/ month</span>
+          </div>
+
+          <p>
+            For founders who need simple marketing economics.
+          </p>
+
+          <ul class="price-list">
+            <li>ROI calculations</li>
+            <li>ROAS analysis</li>
+            <li>CAC calculation</li>
+            <li>CPL analysis</li>
+            <li>Basic recommendations</li>
+          </ul>
+
+          <a href="#calculator" class="btn btn-secondary">
+            Calculate ROI
+          </a>
+
+        </div>
+
+
+        <div class="price-card featured reveal">
+
+          <div class="popular">
+            Most Popular
+          </div>
+
+          <h3>Growth</h3>
+
+          <div class="price">
+            ₹2,999 <span>/ month</span>
+          </div>
+
+          <p>
+            For businesses actively scaling their acquisition engine.
+          </p>
+
+          <ul class="price-list">
+            <li>Advanced ROI analysis</li>
+            <li>Channel profitability</li>
+            <li>Budget allocation</li>
+            <li>Revenue attribution</li>
+            <li>CAC vs LTV analysis</li>
+            <li>Forecasting insights</li>
+          </ul>
+
+          <a href="#calculator" class="btn btn-primary">
+            Start With AI
+          </a>
+
+        </div>
+
+
+        <div class="price-card reveal">
+
+          <h3>Enterprise</h3>
+
+          <div class="price">
+            Custom
+          </div>
+
+          <p>
+            For agencies and sophisticated marketing organizations.
+          </p>
+
+          <ul class="price-list">
+            <li>Multi-channel intelligence</li>
+            <li>Custom attribution models</li>
+            <li>Advanced forecasting</li>
+            <li>Custom dashboards</li>
+            <li>API integrations</li>
+            <li>Priority support</li>
+          </ul>
+
+          <a
+            href="mailto:service@orionpulse.co.in"
+            class="btn btn-secondary"
+          >
+            Talk to OrionPulse
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section class="final-cta">
+
+    <div class="container">
+
+      <div class="cta-box reveal">
+
+        <div class="eyebrow">
+          OrionPulse Intelligence
+        </div>
+
+        <h2>
+          Stop asking whether marketing is working.
+          <span class="italic">Know.</span>
+        </h2>
+
+        <p>
+          Measure the economics behind your marketing, identify your best
+          growth channels and make every marketing rupee more accountable.
+        </p>
+
+        <a href="#calculator" class="btn btn-primary">
+          Calculate My Marketing ROI →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div>
+
+        <div class="logo">
+          <span class="logo-mark"></span>
+          OrionPulse
+        </div>
+
+        <div class="footer-copy" style="margin-top:8px;">
+          AI Automation · Digital Growth · Intelligent Systems
+        </div>
+
+      </div>
+
+      <div class="footer-links">
+        <a href="#features">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#dashboard">Analytics</a>
+        <a href="mailto:service@orionpulse.co.in">
+          Contact
+        </a>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /* =========================================
+       SCROLL REVEAL
+    ========================================= */
+
+    const observer = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+
+        });
+
+      },
+      {
+        threshold:0.12
+      }
+    );
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach(el => observer.observe(el));
+
+
+    /* =========================================
+       ROI CALCULATOR
+    ========================================= */
+
+    function calculateROI() {
+
+      const spend =
+        parseFloat(document.getElementById("spend").value);
+
+      const revenue =
+        parseFloat(document.getElementById("revenue").value);
+
+      const leads =
+        parseFloat(document.getElementById("leads").value);
+
+      const customers =
+        parseFloat(document.getElementById("customers").value);
+
+      const ltv =
+        parseFloat(document.getElementById("ltv").value);
+
+
+      if (
+        !spend ||
+        !revenue ||
+        spend <= 0 ||
+        revenue <= 0
+      ) {
+
+        alert(
+          "Please enter valid marketing spend and revenue."
+        );
+
+        return;
+      }
+
+
+      const roi =
+        ((revenue - spend) / spend) * 100;
+
+      const roas =
+        revenue / spend;
+
+      const cpl =
+        leads > 0
+          ? spend / leads
+          : 0;
+
+      const cac =
+        customers > 0
+          ? spend / customers
+          : 0;
+
+
+      document.getElementById("calcROI")
+        .textContent =
+        roi.toFixed(0) + "%";
+
+
+      document.getElementById("calcROAS")
+        .textContent =
+        roas.toFixed(1) + "×";
+
+
+      document.getElementById("calcCPL")
+        .textContent =
+        leads > 0
+          ? "₹" + Math.round(cpl).toLocaleString("en-IN")
+          : "—";
+
+
+      document.getElementById("calcCAC")
+        .textContent =
+        customers > 0
+          ? "₹" + Math.round(cac).toLocaleString("en-IN")
+          : "—";
+
+
+      const headline =
+        document.getElementById("roiHeadline");
+
+      const description =
+        document.getElementById("roiDescription");
+
+      const recommendation =
+        document.getElementById("recommendationText");
+
+
+      if (roi >= 300) {
+
+        headline.textContent =
+          "Your marketing is producing exceptional returns.";
+
+        recommendation.textContent =
+          "Your current economics indicate strong efficiency. Before aggressively increasing spend, validate that conversion quality and customer lifetime value remain stable at higher scale.";
+
+      } else if (roi >= 100) {
+
+        headline.textContent =
+          "Your marketing is generating positive returns.";
+
+        recommendation.textContent =
+          "The economics are healthy. Identify the highest-ROAS channels and consider reallocating budget toward them while testing ways to lower CAC.";
+
+      } else if (roi >= 0) {
+
+        headline.textContent =
+          "Your marketing is profitable, but there is room to improve.";
+
+        recommendation.textContent =
+          "Focus on reducing acquisition costs and improving conversion efficiency before significantly increasing marketing spend.";
+
+      } else {
+
+        headline.textContent =
+          "Your marketing investment needs attention.";
+
+        recommendation.textContent =
+          "Revenue is currently below marketing spend. Review campaign targeting, offer-market fit, conversion rates and channel efficiency before scaling.";
+
+      }
+
+
+      description.textContent =
+        "Based on the numbers provided, the agent estimates your current marketing economics and highlights the next area worth investigating.";
+
+
+      document.getElementById("resultPlaceholder")
+        .style.display = "none";
+
+      document.getElementById("roiResult")
+        .style.display = "block";
+
+
+      document.getElementById("roiResult")
+        .scrollIntoView({
+          behavior:"smooth",
+          block:"nearest"
+        });
+
+    }
+
+
+    /* =========================================
+       ATTRIBUTION BARS
+    ========================================= */
+
+    const barObserver =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              const width =
+                entry.target.dataset.width;
+
+              entry.target.style.width = width;
+
+              barObserver.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold:.5
+        }
+      );
+
+
+    document
+      .querySelectorAll(".bar span")
+      .forEach(bar => barObserver.observe(bar));
+
+
+    /* =========================================
+       HERO ROI COUNTER
+    ========================================= */
+
+    const heroROI =
+      document.getElementById("heroROI");
+
+    let roiCounter = 0;
+
+    const roiTimer =
+      setInterval(() => {
+
+        roiCounter += 6;
+
+        if (roiCounter >= 318) {
+
+          roiCounter = 318;
+
+          clearInterval(roiTimer);
+
+        }
+
+        heroROI.textContent =
+          roiCounter + "%";
+
+      },20);
+
+  </script>
+
+</body>
+</html>
